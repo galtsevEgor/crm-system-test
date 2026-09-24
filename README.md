@@ -1,30 +1,39 @@
-# React + TypeScript + Vite
+# CRM Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and TypeScript dashboard for exploring tasks, designer workload and project activity. This repository is a frontend code sample.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Overview with task-status charts and designer workload views.
+- Separate task and designer pages with route-based lazy loading.
+- Comment and activity components.
+- English/Russian localization and theme state.
+- Redux Toolkit slices with asynchronous API requests and loading/error state.
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+React 18 · TypeScript · Vite · Redux Toolkit · Material UI · Recharts · Axios · i18next · React Router
 
-- Configure the top-level `parserOptions` property like this:
+## Run locally
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```sh
+npm ci
+npm run dev
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+```sh
+npm run build
+npm run lint
+```
+
+API URLs are defined in `src/serveces/apiConst.ts`. The frontend uses the external `sandbox.creos.me` API; a backend and offline fixtures are not included. Data availability depends on that service.
+
+## Code to explore
+
+- Route-level pages for the overview, tasks and designers.
+- Redux slices for tasks, comments, designers, theme and locale.
+- Task-status visualizations, designer cards and reusable list components.
+
+## Next improvements
+
+Add deterministic API fixtures, component tests for loading/error/empty states, and an end-to-end dashboard scenario. Current documentation describes the repository contents; it does not assert production deployment or current availability of the external API.
