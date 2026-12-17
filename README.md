@@ -47,10 +47,11 @@
 
 ## Features
 
-- **Weekly Financial & Status Analytics (`/tasks`):** Recharts stacked/grouped `BarChart` comparing weekly revenue, expenses and profit over a configurable lookback window, paired with a `TaskStatusPieChart` breakdown (`Done`, `In Progress`, `New`).
+- **Task Analytics & Filtering (`/tasks`):** URL-synced filters (`weeks`, `status`, `project`, `designer`, `search`) with accessible controls and reset, KPI summary cards, empty state handling, and a synchronized Recharts weekly revenue/expense/profit `BarChart`, `TaskStatusPieChart` (`Done`, `In Progress`, `New`), and responsive filtered task list (table on desktop, cards on mobile).
 - **Team Overview & Activity Feed (`/`):** Sorts designer cards by median resolution time (`medianTime`) or completed task volume (`totalTasksCompleted`) and maps comment issue keys to project names.
 - **Designer Workload Explorer (`/designers`):** Responsive table on desktop (`xs`/`md` card layout fallback) with status filtering (`All`, `Free`, `Busy`), sorting (`username`, `email`) and pagination.
 - **Localization & Theme Switching:** Persistent EN/RU interface translation via `i18next` and light/dark palette tokens driven by Redux Toolkit state.
+- **Subdirectory-Safe Routing & Build:** Relative Vite `base: './'` output and `HashRouter` routing so the built `dist/` bundle can be served from any subdirectory without server-side rewrite rules.
 - **Lazy-Loaded Routing:** Split page bundles (`TasksPage`, `DesignersPage`, `CommentsList`) with React `Suspense`.
 
 ---
@@ -65,6 +66,7 @@
 | `src/locales/` | `i18next` setup (`i18n.ts`) and `en.json` / `ru.json` dictionaries |
 | `src/services/` | Data client (`api.ts`), endpoint configuration (`apiConst.ts`) and built-in synthetic fixtures (`mockData.ts`) |
 | `src/utils/metrics.ts` | Pure metric helpers for median completion time, weekly financials and status aggregation |
+| `src/utils/taskFilters.ts` | Pure task filtering, KPI summary calculation and URL query serialization/parsing |
 | `src/types.ts` | Shared TypeScript interfaces (`IDesigner`, `IDesignIssue`, `IProject`, `IComment`, `ITask`) |
 
 ---
@@ -90,5 +92,5 @@ npm run build
 
 ## Verification & Quality
 
-- Unit tests (`src/utils/metrics.test.ts` and `src/store/slices/mainPageSlice.test.ts`) verify duration median calculations, weekly revenue/expense/profit aggregations, status counts and Redux designer sorting reducers via Vitest.
+- Unit tests (`src/utils/metrics.test.ts`, `src/utils/taskFilters.test.ts`, and `src/store/slices/mainPageSlice.test.ts`) verify duration median calculations, weekly revenue/expense/profit aggregations, status counts, URL filter parsing/serialization, task filtering and Redux designer sorting reducers via Vitest.
 - Automated GitHub Actions CI runs `npm run lint`, `npm test` and `npm run build` on every push and pull request.

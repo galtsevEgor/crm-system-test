@@ -24,7 +24,7 @@
   "Main": "Главная",
   "Tasks": "Задачи",
   "Work Week": "Рабочая неделя",
-  "Tasks Closed Over Month": "Задачи, закрытые за месяц",
+  "Task analytics": "Аналитика задач",
   "Number of Weeks": "Количество недель",
   "Percentage of Task Statuses": "Процентное соотношение статусов задач",
   "Week": "Неделя",
@@ -43,7 +43,21 @@
   "Sort by:": "Сортировка по:",
   "Sort by MT": "Медиане времени",
   "Sort by TT": "Кол-ву заданий",
-  "Table of Revenue/Expenses": "Таблица Доходов/Расходов"
+  "Table of Revenue/Expenses": "Таблица Доходов/Расходов",
+  "Project": "Проект",
+  "Designer": "Дизайнер",
+  "Search tasks": "Поиск задач",
+  "Search placeholder": "Описание, проект, дизайнер, #ID...",
+  "Reset filters": "Сбросить фильтры",
+  "Unassigned": "Не назначен",
+  "Matching tasks": "Подходящие задачи",
+  "Total Revenue": "Общий доход",
+  "Total Expenses": "Общие расходы",
+  "Total Profit": "Общая прибыль",
+  "Filtered Tasks": "Отфильтрованные задачи",
+  "Created": "Создана",
+  "No tasks match filters": "Нет задач по выбранным фильтрам",
+  "No tasks match filters hint": "Попробуйте увеличить окно недель или сбросить активные фильтры."
 }
 
 

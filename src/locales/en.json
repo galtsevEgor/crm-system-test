@@ -23,7 +23,7 @@
   "Main": "Main",
   "Tasks": "Tasks",
   "Work Week": "Work Week",
-  "Tasks Closed Over Month": "Tasks Closed Over Month",
+  "Task analytics": "Task analytics",
   "Number of Weeks": "Number of Weeks",
   "Percentage of Task Statuses": "Percentage of Task Statuses",
   "Avatar": "Avatar",
@@ -43,7 +43,21 @@
   "Sort by:": "Sort by:",
   "Sort by MT": "Median time",
   "Sort by TT": "Total Task Completed",
-  "Table of Revenue/Expenses": "Table of Revenue/Expenses"
+  "Table of Revenue/Expenses": "Table of Revenue/Expenses",
+  "Project": "Project",
+  "Designer": "Designer",
+  "Search tasks": "Search tasks",
+  "Search placeholder": "Summary, project, designer, #ID...",
+  "Reset filters": "Reset filters",
+  "Unassigned": "Unassigned",
+  "Matching tasks": "Matching tasks",
+  "Total Revenue": "Total Revenue",
+  "Total Expenses": "Total Expenses",
+  "Total Profit": "Total Profit",
+  "Filtered Tasks": "Filtered Tasks",
+  "Created": "Created",
+  "No tasks match filters": "No tasks match the current filters",
+  "No tasks match filters hint": "Try widening the lookback window or resetting active filters to inspect all tasks."
 }
 
 
