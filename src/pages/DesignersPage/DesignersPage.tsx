@@ -6,6 +6,7 @@ import {
 	selectDesignersError,
 	selectCurrentPage,
 	selectSortBy,
+	selectTotalDesigners,
 	setPage,
 	setSortBy,
 	fetchDesigners,
@@ -45,6 +46,8 @@ const DesignersTable: React.FC = () => {
 	const error = useAppSelector(selectDesignersError)
 	const currentPage = useAppSelector(selectCurrentPage)
 	const sortBy = useAppSelector(selectSortBy)
+	const totalDesigners = useAppSelector(selectTotalDesigners)
+	const totalPages = Math.max(1, Math.ceil(totalDesigners / 10))
 	const theme = useAppSelector(selectTheme)
 	const themeColors = theme === 'dark' ? darkThemeColors : lightThemeColors
 
@@ -298,17 +301,17 @@ const DesignersTable: React.FC = () => {
 				<Typography variant='body1' mx={2} color='Highlight'>
           <span style={{ color: themeColors.text }}>{currentPage}</span>
 				</Typography>
-				{currentPage !== 16 && (
+				{currentPage !== totalPages && (
 					<Button
 						onClick={() => handlePageChange(currentPage + 1)}
-						disabled={currentPage === 16}
+						disabled={currentPage >= totalPages}
 					>
 						<span style={{ color: themeColors.text }}>{currentPage + 1}</span>
 					</Button>
 				)}
 				<Button
 					onClick={() => handlePageChange(currentPage + 1)}
-					disabled={currentPage === 16}
+					disabled={currentPage >= totalPages}
 				>
 					<span style={{ color: themeColors.text }}><ArrowForwardIos /></span>
 				</Button>

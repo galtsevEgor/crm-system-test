@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { startOfWeek, addWeeks, subWeeks, getISOWeek } from 'date-fns';
 import {
   fetchTasks,
   selectTasks,
   selectTasksStatus,
 } from '../../store/slices/tasksSlice';
-import { ITask } from '../../types';
+import { calculateWeeklyFinancials } from '../../utils/metrics';
 import { useAppDispatch, useAppSelector } from '../../hooks/hooks';
 import TaskStatusPieChart from './TaskStatusPieChart';
 import { useTranslation } from 'react-i18next';
@@ -60,49 +59,11 @@ const TasksPage: React.FC = () => {
     dispatch(fetchTasks());
   }, [dispatch]);
 
-  const getWeekNumber = (date: Date) => {
-    return getISOWeek(date);
-  };
-
-  const calculateWeekData = (tasks: ITask[], weeks: number) => {
-    const endDate = new Date();
-    const startDate = subWeeks(endDate, weeks - 2);
-    const data = [];
-
-    for (let i = 0; i < weeks; i++) {
-      const weekStart = addWeeks(startOfWeek(startDate), i);
-      const weekEnd = addWeeks(weekStart, 1);
-
-      const tasksInWeek = tasks.filter((task) => {
-        const taskDate = new Date(task.date_created);
-        return taskDate >= weekStart && taskDate < weekEnd;
-      });
-
-      const revenue = tasksInWeek.reduce(
-        (sum, task) => sum + task.received_from_client,
-        0
-      );
-      const expenses = tasksInWeek.reduce(
-        (sum, task) =>
-          sum +
-          task.send_to_project_manager +
-          task.send_to_account_manager +
-          task.send_to_designer,
-        0
-      );
-
-      data.push({
-        week: `${t('Week')} ${getWeekNumber(weekStart)}`,
-        revenue,
-        expenses,
-        profit: revenue - expenses,
-      });
-    }
-
-    return data;
-  };
-
-  const data = calculateWeekData(tasks, weeks);
+  const data = calculateWeeklyFinancials(
+    tasks,
+    weeks,
+    (isoWeek) => `${t('Week')} ${isoWeek}`
+  );
 
   if (status === 'loading') {
     return <div>{t('Loading')}</div>;

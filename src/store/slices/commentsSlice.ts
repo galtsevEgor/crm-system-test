@@ -1,8 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
 import { RootState } from '../store';
 import { IComment, IProject } from '../../types';
-import { API_URLS } from '../../serveces/apiConst';
+import { fetchCommentsData, fetchProjectsData } from '../../services/api';
 
 export interface CommentsState {
   comments: IComment[];
@@ -19,20 +18,17 @@ const initialState: CommentsState = {
 };
 
 export const fetchProject = createAsyncThunk<IProject[], undefined , {state: RootState}>(
-  'commets/fetchProject',
+  'comments/fetchProject',
   async () => {
-    const projectResponse = await axios.get<IProject[]>(`${API_URLS.project}`);
-    return projectResponse.data
+    return fetchProjectsData();
   }
 )
 
 export const fetchComments = createAsyncThunk<IComment[], string, { state: RootState }>(
   'comments/fetchComments',
   async (query, { dispatch }) => {
-    const projectsResult = await dispatch(fetchProject()).unwrap();
-    const projects = projectsResult;
-    const response = await axios.get<IComment[]>(`${API_URLS.comment}${query}`);
-    const comments = response.data;
+    const projects = await dispatch(fetchProject()).unwrap();
+    const comments = await fetchCommentsData(query);
 
     const updatedComments = comments.map(com => {
       const project = projects.find(proj => proj.key === com.issue.split('-')[0]);

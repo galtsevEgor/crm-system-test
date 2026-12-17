@@ -1,8 +1,8 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
 import { RootState } from '../store';
-import { IDesigner, IDesignIssue } from '../../types';
-import { API_URLS } from '../../serveces/apiConst'
+import { IDesigner } from '../../types';
+import { fetchDesignersData } from '../../services/api';
+import { calculateMedianTime } from '../../utils/metrics';
 
 export interface MainPageState {
   topDesigners: IDesigner[];
@@ -24,8 +24,8 @@ export const fetchTopDesigners = createAsyncThunk<
   { state: RootState }
 >('mainPage/fetchTopDesigners', async (queryKey) => {
   try {
-    const designersResponse = await axios.get(`${API_URLS.designer}${queryKey}`);
-    const designers: IDesigner[] = designersResponse.data.results;
+    const designersResponse = await fetchDesignersData(queryKey);
+    const designers: IDesigner[] = designersResponse.results;
     const results: IDesigner[] = [];
     for (const designer of designers) {
     const designerWithDetails: IDesigner = {
@@ -41,26 +41,6 @@ export const fetchTopDesigners = createAsyncThunk<
     throw new Error('Failed to fetch designer data');
   }
 });
-
-const calculateMedianTime = (issues: IDesignIssue[]): number => {
-  const sortedTimes = issues.map(issue => calculateTaskTime(issue)).sort((a, b) => a - b);
-  const length = sortedTimes.length;
-  if (length === 0) {
-    return 0;
-  }
-  const mid = Math.floor(length / 2);
-  if (length % 2 === 0) {
-    return (sortedTimes[mid - 1] + sortedTimes[mid]) / 2;
-  }
-  return sortedTimes[mid];
-};
-
-const calculateTaskTime = (issue: IDesignIssue): number => {
-  const startDate = new Date(issue.date_started_by_designer as string);
-  const endDate = new Date(issue.date_finished_by_designer as string);
-  const timeDiff = endDate.getTime() - startDate.getTime();
-  return Math.abs(timeDiff / (1000 * 60 * 60));
-};
 const mainPageSlice = createSlice({
   name: 'mainPage',
   initialState,

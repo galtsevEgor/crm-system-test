@@ -4,6 +4,8 @@
 
 **Frontend dashboard for tracking team task metrics, designer workload, weekly revenue/expense breakdowns and recent project activity**
 
+[![CI](https://github.com/galtsevEgor/crm-system-test/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/galtsevEgor/crm-system-test/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-194C3F?style=flat-square)](LICENSE)
 ![React 18](https://img.shields.io/badge/React-18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)
@@ -18,7 +20,7 @@
   <img src="assets/01-tasks-analytics.png" alt="Tasks analytics page with weekly revenue/expense bar chart and task status pie chart" width="100%" />
 </p>
 
-> **Sample API note:** `src/serveces/apiConst.ts` points to the external `sandbox.creos.me` test backend (no backend or offline fixtures ship in this repository, and the external sandbox is currently unreachable). All screenshots above were captured locally from the production Vite build using synthetic API fixtures matching `src/types.ts`.
+> **Demo data & optional API mode:** The dashboard ships with built-in synthetic offline fixtures (`src/services/mockData.ts`) so the app renders immediately without an external backend. Set `VITE_API_BASE_URL` if you want to connect a live API endpoint; if the remote API is unreachable, requests gracefully fall back to the local demo dataset.
 
 ---
 
@@ -61,7 +63,8 @@
 | `src/store/slices/` | Redux Toolkit slices (`tasksSlice`, `designersSlice`, `mainPageSlice`, `commentsSlice`, `localeSlice`, `themeSlice`) |
 | `src/components/header/` | Navigation bar (`Header.tsx`) with theme toggle, EN/RU switcher and ISO work week indicator |
 | `src/locales/` | `i18next` setup (`i18n.ts`) and `en.json` / `ru.json` dictionaries |
-| `src/serveces/apiConst.ts` | REST endpoints for projects, designers, issues and comments |
+| `src/services/` | Data client (`api.ts`), endpoint configuration (`apiConst.ts`) and built-in synthetic fixtures (`mockData.ts`) |
+| `src/utils/metrics.ts` | Pure metric helpers for median completion time, weekly financials and status aggregation |
 | `src/types.ts` | Shared TypeScript interfaces (`IDesigner`, `IDesignIssue`, `IProject`, `IComment`, `ITask`) |
 
 ---
@@ -75,16 +78,17 @@ npm ci
 npm run dev
 ```
 
-Build and lint verification:
+Build, test and lint verification:
 
 ```sh
-npm run build
 npm run lint
+npm test
+npm run build
 ```
 
 ---
 
-## Planned Improvements
+## Verification & Quality
 
-- Bundle optional local mock fixtures for offline preview when the external `sandbox.creos.me` API is unavailable.
-- Add unit tests for Redux metric reducers (median completion time and weekly financial aggregations) plus component tests for loading/error states.
+- Unit tests (`src/utils/metrics.test.ts` and `src/store/slices/mainPageSlice.test.ts`) verify duration median calculations, weekly revenue/expense/profit aggregations, status counts and Redux designer sorting reducers via Vitest.
+- Automated GitHub Actions CI runs `npm run lint`, `npm test` and `npm run build` on every push and pull request.

@@ -1,8 +1,7 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import axios from 'axios';
 import { RootState } from '../store';
 import { IDesigner } from '../../types';
-import { API_URLS } from '../../serveces/apiConst'
+import { fetchDesignersData } from '../../services/api';
 
 
 export interface DesignerState {
@@ -28,12 +27,8 @@ export const fetchDesigners = createAsyncThunk<
   { page: number, sortBy: string },
   { state: RootState }
 >('designers/fetchDesigners', async ({ page, sortBy }) => {
-  const params = new URLSearchParams();
-  params.append('page', String(page));
-  params.append('ordering', sortBy);
-
-  const response = await axios.get<{ results: IDesigner[], count: number }>(`${API_URLS.designer}?${params.toString()}`);
-  const designers = response.data.results;
+  const response = await fetchDesignersData({ page, sortBy });
+  const designers = response.results;
 
   for (const designer of designers) {
     const issues = designer.issues;
@@ -41,7 +36,7 @@ export const fetchDesigners = createAsyncThunk<
     designer.inProgressTasks = issues.filter(issue => issue.status === 'In Progress').length;
   }
 
-  return { results: designers, count: response.data.count };
+  return { results: designers, count: response.count };
 });
 
 const designersSlice = createSlice({

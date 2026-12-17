@@ -1,8 +1,7 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '../store';
-import axios from 'axios';
 import { ITask } from '../../types';
-import { API_URLS } from '../../serveces/apiConst'
+import { fetchTasksData } from '../../services/api';
 
 export interface TasksState {
   tasks: ITask[];
@@ -17,8 +16,7 @@ const initialState: TasksState = {
 };
 
 export const fetchTasks = createAsyncThunk<ITask[], void, { state: RootState }>('tasks/fetchTasks', async () => {
-  const response = await axios.get<ITask[]>(`${API_URLS.issue}`);
-  return response.data;
+  return fetchTasksData();
 });
 
 const tasksSlice = createSlice({

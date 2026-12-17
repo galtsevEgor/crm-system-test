@@ -69,7 +69,7 @@ const MainPage: React.FC = () => {
         maxWidth: '100%',
         margin: '0 auto',
         '@media (min-width: 620px)': {
-          maxWidth: 'calc(100% - px)',
+          maxWidth: 'calc(100% - 32px)',
         },
         '@media (min-width: 960px)': {
           maxWidth: 'calc(100% - 64px)',
