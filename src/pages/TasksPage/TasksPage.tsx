@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
+import { ProjectSkyline } from './ProjectSkyline';
 import { useSearchParams } from 'react-router-dom';
 import {
   fetchTasks,
@@ -147,6 +148,11 @@ const TasksPage: React.FC = () => {
     [tasks, filters]
   );
 
+  const skylineTasks = useMemo(
+    () => filters.project === 'All' ? filteredTasks : filterTasks(tasks, { ...filters, project: 'All' }),
+    [tasks, filters, filteredTasks]
+  );
+
   const weeklyData = useMemo(
     () =>
       calculateWeeklyFinancials(
@@ -226,6 +232,9 @@ const TasksPage: React.FC = () => {
       <Typography variant="h5" gutterBottom mt={4}>
         {t('Task analytics')}
       </Typography>
+
+      <ProjectSkyline tasks={skylineTasks} project={filters.project}
+        change={project => updateFilters({ project })} />
 
       {/* Accessible Filter Bar */}
       <Paper className={theme} elevation={2} sx={{ mb: 3 }}>

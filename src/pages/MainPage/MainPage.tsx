@@ -32,7 +32,7 @@ const MainPage: React.FC = () => {
   const commentsStatus = useAppSelector(selectCommentsStatus);
   const commentsError = useAppSelector(selectCommentsError);
 
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [sortType, setSortType] = useState('medianTime');
   const theme = useAppSelector(selectTheme);
   const themeColors = theme === 'dark' ? darkThemeColors : lightThemeColors;
@@ -80,9 +80,14 @@ const MainPage: React.FC = () => {
       }}
     >
       <Paper elevation={3} sx={{ padding: 2, marginBottom: 2, backgroundColor: themeColors.cardBackground }}>
-        <Typography variant="h5" gutterBottom sx={{ color: themeColors.text }}>
-          {t('Sort by:')}
-        </Typography>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 1, mb: 1 }}>
+          <Typography variant="h5" sx={{ color: themeColors.text }}>
+            {t('Sort by:')}
+          </Typography>
+          <a href="./showcase.html" target="_blank" rel="noopener" style={{ color: themeColors.text }}>
+            {i18n.language.startsWith('ru') ? 'Город проектов · 3D-демо ↗' : 'Project skyline · 3D demo (RU) ↗'}
+          </a>
+        </Box>
         <Select
       value={sortType}
       onChange={handleSortChange}

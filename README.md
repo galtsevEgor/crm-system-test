@@ -24,6 +24,8 @@
 
 ---
 
+**Project skyline.** Open `/#/tasks` and select a tower to filter the task list and KPIs by project. Select it again to clear the project filter. Tower height represents revenue, illuminated windows show profit, and the other task filters update the entire skyline.
+
 ## Interface Gallery
 
 <table>

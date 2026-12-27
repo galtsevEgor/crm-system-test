@@ -1,12 +1,13 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '../store';
+import { resolveInitialLanguage } from '../../locales/i18n';
 
 export interface LocaleState {
   locale: string;
 }
 
 const initialState: LocaleState = {
-  locale: localStorage.getItem('language') || 'en',
+  locale: resolveInitialLanguage(),
 };
 
 const localeSlice = createSlice({
