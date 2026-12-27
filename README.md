@@ -16,19 +16,29 @@
 
 </div>
 
+**[Open the live dashboard demo](https://galtsevegor.github.io/galtsevEgor/assets/dashboard/index.html#/tasks)** · [Portfolio case](https://galtsevegor.github.io/galtsevEgor/?case=crm-dashboard&lang=en)
+
 <p align="center">
-  <img src="assets/01-tasks-analytics.png" alt="Tasks analytics page with weekly revenue/expense bar chart and task status pie chart" width="100%" />
+  <img src="assets/04-project-skyline.png" alt="Interactive 3D project skyline on the Tasks analytics page with revenue/profit towers and synchronized filters" width="100%" />
 </p>
 
 > **Demo data & optional API mode:** The dashboard ships with built-in synthetic offline fixtures (`src/services/mockData.ts`) so the app renders immediately without an external backend. Set `VITE_API_BASE_URL` if you want to connect a live API endpoint; if the remote API is unreachable, requests gracefully fall back to the local demo dataset.
 
 ---
 
-**Project skyline.** Open `/#/tasks` and select a tower to filter the task list and KPIs by project. Select it again to clear the project filter. Tower height represents revenue, illuminated windows show profit, and the other task filters update the entire skyline.
+**Project skyline & standalone showcase.** Open `/#/tasks` and select a tower to filter the task list, KPIs and charts by project. Select it again to clear the project filter. Tower height represents revenue, illuminated windows show profit, and the other task filters update the entire skyline. A standalone showcase scene is also bundled at `public/showcase.html`.
 
 ## Interface Gallery
 
 <table>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="assets/01-tasks-analytics.png">
+        <img src="assets/01-tasks-analytics.png" alt="Tasks analytics page with weekly revenue/expense bar chart and task status pie chart" width="100%" />
+      </a>
+      <p align="center"><sub><b>Tasks Analytics (<code>/tasks</code>)</b> - weekly revenue/expense bar chart, status breakdown pie chart and URL-synced filters.</sub></p>
+    </td>
+  </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="assets/02-overview-feed.png">
